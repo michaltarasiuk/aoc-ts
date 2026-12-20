@@ -5,7 +5,7 @@ export async function fetchInput(year: number, day: number) {
   const response = await fetch(`https://adventofcode.com/${year}/day/${day}/input`, {
     headers: {
       Cookie: `session=${Bun.env.session ?? raise("Missing session env variable")}`,
-      "User-Agent": "github.com/michaltarasiuk/aoc",
+      "User-Agent": "github.com/michaltarasiuk/aoc-ts",
     },
   });
   if (!response.ok) raise(`Failed to fetch input: ${response.status}`);
