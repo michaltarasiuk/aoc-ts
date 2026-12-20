@@ -2,8 +2,6 @@
 
 My [Advent of Code](https://adventofcode.com) solutions in TypeScript, from 2015 to 2026. They run on [Bun](https://bun.sh).
 
-I also solve puzzles in [Rust](https://github.com/michaltarasiuk/aoc-rs) and [SQL](https://github.com/michaltarasiuk/aoc-sql).
-
 ## Setup
 
 ```sh
