@@ -1,16 +1,11 @@
 {
-  "compilerOptions": {
-    "types": ["bun"],
-    "lib": ["esnext"],
-    "target": "esnext",
-    "module": "preserve",
-    "moduleDetection": "force",
-    "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
-    "noEmit": true,
-    "skipLibCheck": true,
-    "strict": true,
-    "exactOptionalPropertyTypes": true
-  }
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.strict.json"
+    },
+    {
+      "path": "./tsconfig.legacy.json"
+    }
+  ]
 }

@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "types": ["bun"],
+    "lib": ["esnext"],
+    "target": "esnext",
+    "module": "preserve",
+    "moduleDetection": "force",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noUncheckedIndexedAccess": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true
+  },
+  "exclude": [
+    "node_modules",
+    "year-1*",
+    "year-20",
+    "year-21",
+    "year-22",
+    "year-23",
+    "year-24",
+    "year-25"
+  ]
+}
