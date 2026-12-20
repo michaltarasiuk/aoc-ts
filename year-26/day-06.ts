@@ -1,16 +1,18 @@
 import assert from "node:assert";
 
-import {fetchInput} from "../lib.ts";
+import {fetchInput, raise} from "../lib.ts";
 
 const input = await fetchInput(2026, 6);
 
 const INNER_LIGHT_WIRES = 4;
 
-const connections = input.split("\n").map(l => l.match(/\d+/g)!.map(Number));
+const connections = input
+  .split("\n")
+  .map(l => (l.match(/\d+/g) ?? raise("Invalid connection")).map(Number));
 
 const wires = new Map<number, Set<number>>();
 
-for (const [light, ...lights] of connections) {
+for (const [light = raise("Missing light"), ...lights] of connections) {
   const connected = wires.getOrInsert(light, new Set());
   for (const other of lights) connected.add(other);
   for (const other of lights) wires.getOrInsert(other, new Set()).add(light);

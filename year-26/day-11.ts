@@ -1,6 +1,6 @@
 import assert from "node:assert";
 
-import {fetchInput} from "../lib";
+import {fetchInput, raise} from "../lib.ts";
 
 const input = await fetchInput(2026, 11);
 
@@ -14,7 +14,13 @@ const instructions = input.split("\n");
 
 let acc = 2026;
 for (const i of instructions) {
-  const {a, sign, b, compare, limit} = i.match(instructionRe)!.groups!;
+  const {
+    a = raise("Missing a"),
+    sign,
+    b = raise("Missing b"),
+    compare,
+    limit,
+  } = i.match(instructionRe)?.groups ?? raise(`Invalid instruction: ${i}`);
 
   if (compare === "<" && acc >= Number(limit)) continue;
   if (compare === ">" && acc <= Number(limit)) continue;

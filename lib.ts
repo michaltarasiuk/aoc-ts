@@ -91,9 +91,9 @@ function* interleave<T>(item: T, items: T[]): IteratorObject<T[]> {
     return;
   }
   const [first, ...rest] = items;
-  yield [item, first, ...rest];
+  yield [item, first!, ...rest];
   for (const perm of interleave(item, rest)) {
-    yield [first, ...perm];
+    yield [first!, ...perm];
   }
 }
 

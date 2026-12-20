@@ -1,6 +1,6 @@
 import assert from "node:assert";
 
-import {fetchInput} from "../lib.ts";
+import {fetchInput, raise} from "../lib.ts";
 
 const input = await fetchInput(2026, 3);
 
@@ -52,7 +52,7 @@ function square(
 }
 
 function size(grid: string[][]) {
-  return {height: grid.length, width: grid[0].length};
+  return {height: grid.length, width: (grid[0] ?? raise("Empty grid")).length};
 }
 
 function inBounds(grid: string[][], s: Square) {
@@ -69,9 +69,9 @@ const grid = input.split("\n").map(l => [...l]);
 const alignedSquares = new Set<string>();
 const anySquares = new Set<string>();
 
-for (const y of grid.keys()) {
-  for (const x of grid[y].keys()) {
-    if (grid[y][x] !== TREE) continue;
+for (const [y, row] of grid.entries()) {
+  for (const [x, cell] of row.entries()) {
+    if (cell !== TREE) continue;
 
     const s = square({x, y});
     while (inBounds(grid, s)) {

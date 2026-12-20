@@ -1,16 +1,20 @@
 import assert from "node:assert";
 
-import {fetchInput} from "../lib.ts";
+import {fetchInput, raise} from "../lib.ts";
 
 const input = await fetchInput(2026, 8);
 
-const {seed, passwordStart, passwordLength} = input.match(
+const {
+  seed = raise("Missing seed"),
+  passwordStart = raise("Missing password start"),
+  passwordLength = raise("Missing password length"),
+} = input.match(
   new RegExp(
     "^Seed: (?<seed>[a-z]+)\\n" +
       "Password start: (?<passwordStart>\\d+)\\n" +
       "Password length: (?<passwordLength>\\d+)$",
   ),
-)!.groups!;
+)?.groups ?? raise("Invalid input");
 const start = Number(passwordStart) - 1;
 const end = start + Number(passwordLength);
 

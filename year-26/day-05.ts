@@ -1,6 +1,6 @@
 import assert from "node:assert";
 
-import {fetchInput} from "../lib.ts";
+import {fetchInput, raise} from "../lib.ts";
 
 const input = await fetchInput(2026, 5);
 
@@ -11,20 +11,20 @@ const MAX_PRESSES = 3;
 function parseButton(button: string): (display: string) => string {
   let m: RegExpMatchArray | null;
   if ((m = button.match(/^\[(?<n>\d+)\]$/))) {
-    const n = m.groups!.n;
+    const n = m.groups?.n ?? raise("Missing n");
     return display => String(Number(display + n));
   }
   if ((m = button.match(/^\[\*(?<n>\d+)\]$/))) {
-    const n = Number(m.groups!.n);
+    const n = Number(m.groups?.n ?? raise("Missing n"));
     return display => String(Number(display) * n);
   }
   if ((m = button.match(/^\[\/(?<n>\d+)\]$/))) {
-    const n = Number(m.groups!.n);
+    const n = Number(m.groups?.n ?? raise("Missing n"));
     return display => String(Math.floor(Number(display) / n));
   }
   if ((m = button.match(/^\[(?<from>\d+)->(?<to>\d+)\]$/))) {
-    const from = m.groups!.from;
-    const to = m.groups!.to;
+    const from = m.groups?.from ?? raise("Missing from");
+    const to = m.groups?.to ?? raise("Missing to");
     return display => display.replaceAll(from, to);
   }
   if (button === "[oct]") {
@@ -33,7 +33,7 @@ function parseButton(button: string): (display: string) => string {
   if (button === "[bksp]") {
     return display => display.slice(0, -1) || START_DISPLAY;
   }
-  throw new Error(`Unknown button: ${button}`);
+  raise(`Unknown button: ${button}`);
 }
 
 function sum(displays: Set<string>) {
@@ -49,8 +49,7 @@ const queue = [{display: START_DISPLAY, pressCount: 0}];
 const visited = new Set([START_DISPLAY]);
 const quickDisplays = new Set([START_DISPLAY]);
 
-while (queue.length > 0) {
-  const {display, pressCount} = queue.shift()!;
+for (const {display, pressCount} of queue) {
   for (const press of buttons) {
     const nextDisplay = press(display);
     if (nextDisplay.length > MAX_DIGITS || visited.has(nextDisplay)) continue;

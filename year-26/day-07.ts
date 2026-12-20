@@ -1,6 +1,6 @@
 import assert from "node:assert";
 
-import {fetchInput, isDefined} from "../lib.ts";
+import {fetchInput, isDefined, raise} from "../lib.ts";
 
 const input = await fetchInput(2026, 7);
 
@@ -15,20 +15,21 @@ type Resolve = (known: Known) => Point | null;
 function parseInstruction(instruction: string): Resolve {
   let m: RegExpMatchArray | null;
   if ((m = instruction.match(/^is at (?<x>[+-]?\d+),(?<y>[+-]?\d+)$/))) {
-    const point = {x: Number(m.groups!.x), y: Number(m.groups!.y)};
+    const {x = raise("Missing x"), y = raise("Missing y")} = m.groups!;
+    const point = {x: Number(x), y: Number(y)};
     return () => point;
   }
   if ((m = instruction.match(/^is (?<dx>[+-]?\d+),(?<dy>[+-]?\d+) from (?<from>[A-Z]+)$/))) {
-    const dx = Number(m.groups!.dx);
-    const dy = Number(m.groups!.dy);
-    const from = m.groups!.from;
+    const dx = Number(m.groups?.dx ?? raise("Missing dx"));
+    const dy = Number(m.groups?.dy ?? raise("Missing dy"));
+    const from = m.groups?.from ?? raise("Missing from");
     return known => {
       const point = known.get(from);
       return isDefined(point) ? {x: point.x + dx, y: point.y + dy} : null;
     };
   }
   if ((m = instruction.match(/^is between (?<a>[A-Z]+) and (?<b>[A-Z]+)$/))) {
-    const {a, b} = m.groups!;
+    const {a = raise("Missing a"), b = raise("Missing b")} = m.groups!;
     return known => {
       const pointA = known.get(a);
       const pointB = known.get(b);
@@ -41,7 +42,8 @@ function parseInstruction(instruction: string): Resolve {
 }
 
 const rules = input.split("\n").map(l => {
-  const [name, instruction] = l.split(/ (.*)/);
+  const [name = raise("Missing name"), instruction = raise("Missing instruction")] =
+    l.split(/ (.*)/);
   return {name, resolve: parseInstruction(instruction)};
 });
 
@@ -50,7 +52,9 @@ const queue = [...rules];
 let shovel: Point | undefined;
 
 while (!isDefined(shovel)) {
-  const rule = queue.shift()!;
+  const rule = queue.shift();
+  if (!isDefined(rule)) raise("Missing SHOVEL");
+
   const resolved = rule.resolve(known);
   if (isDefined(resolved)) {
     known.set(rule.name, resolved);

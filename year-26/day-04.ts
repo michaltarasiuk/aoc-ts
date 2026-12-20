@@ -1,6 +1,6 @@
 import assert from "node:assert";
 
-import {fetchInput} from "../lib";
+import {fetchInput} from "../lib.ts";
 
 const input = await fetchInput(2026, 4);
 
